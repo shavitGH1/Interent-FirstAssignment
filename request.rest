@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:3000
+@jsonHeader = Content-Type: application/json
+@postId = 
+@commentId = 
+
+### Create post
+POST {{baseUrl}}/post
+{{jsonHeader}}
+
+{
+  "content": "Hello world",
+  "sender_id": 1
+}
+
+### List posts
+GET {{baseUrl}}/post
+
+### List posts by sender
+GET {{baseUrl}}/post?sender=1
+
+### Get post by id (replace with actual post _id)
+GET {{baseUrl}}/post/{{postId}}
+
+### Update post (replace with actual post _id)
+PUT {{baseUrl}}/post/{{postId}}
+{{jsonHeader}}
+
+{
+  "content": "Updated post content",
+  "sender_id": 2
+}
+
+### Create comment (replace post_id with actual MongoDB _id)
+POST {{baseUrl}}/comment
+{{jsonHeader}}
+
+{
+  "content": "Nice post!",
+  "sender_id": 3,
+  "post_id": "{{postId}}"
+}
+
+### Get comment by id (replace with actual comment _id)
+GET {{baseUrl}}/comment/{{commentId}}
+
+### Update comment (replace with actual comment _id)
+PUT {{baseUrl}}/comment/{{commentId}}
+{{jsonHeader}}
+
+{
+  "content": "Edited comment",
+  "sender_id": 3,
+  "post_id": 1
+}
+
+### Delete comment
+DELETE {{baseUrl}}/comment/1
+
+
+### List comments by post
+GET {{baseUrl}}/comment?post=1

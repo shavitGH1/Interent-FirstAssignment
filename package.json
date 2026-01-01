@@ -1,0 +1,22 @@
+{
+  "name": "interent-firstassignment",
+  "version": "1.0.0",
+  "description": "Starter Express server",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file=.env.dev src/index.js",
+    "dev": "nodemon --env-file=.env.dev src/index.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.6.1",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}
